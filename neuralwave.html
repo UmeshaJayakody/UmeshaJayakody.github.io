@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>NeuralWave · Umesha Jayakody</title>
+  <meta name="description" content="NeuralWave: a final year research project at the University of Moratuwa on deep learning super-resolution for Synthetic Aperture Radar (SAR) imagery with GPU acceleration.">
+  <meta name="author" content="Umesha Jayakody">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://umeshajayakody.github.io/neuralwave.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Umesha Jayakody">
+  <meta property="og:title" content="NeuralWave · SAR super-resolution with GPU acceleration">
+  <meta property="og:description" content="Final year research project on deep learning super-resolution for SAR imagery that preserves its measurement information.">
+  <meta property="og:url" content="https://umeshajayakody.github.io/neuralwave.html">
+  <meta property="og:image" content="https://umeshajayakody.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@umeshajayakody">
+
+  <link rel="icon" href="assets/img/favicon-32.png?v=90" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/logo.svg?v=90" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=90">
+  <link rel="stylesheet" href="assets/css/neuralwave.css?v=90">
+</head>
+<body class="nw-page">
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="nw-top">
+    <div class="container nw-top-inner">
+      <a class="nw-back" href="index.html#research">Back to portfolio</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="container nw-hero">
+      <p class="nw-kicker">Final year research project &middot; University of Moratuwa</p>
+      <h1>NeuralWave<span class="stop" aria-hidden="true">.</span></h1>
+      <p class="nw-sub">SAR super-resolution image and video creation with GPU acceleration</p>
+      <ul class="nw-meta">
+        <li><span class="nw-dot" aria-hidden="true"></span>In progress</li>
+        <li>Aug 2026 &ndash; May 2027</li>
+        <li>Department of Computer Science &amp; Engineering</li>
+        <li>Team of four</li>
+      </ul>
+      <div class="nw-hero-grid">
+        <figure class="nw-hero-img">
+          <img src="assets/img/neuralwave/earth-views-900.webp" srcset="assets/img/neuralwave/earth-views-600.webp 600w, assets/img/neuralwave/earth-views-900.webp 900w, assets/img/neuralwave/earth-views-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" width="1400" height="990" alt="The same coastal port seen three ways: at night, in clear daylight, and covered by cloud" fetchpriority="high" decoding="async">
+          <figcaption>One port, three conditions: night, clear daylight and cloud cover.</figcaption>
+        </figure>
+        <div class="nw-abstract glass">
+          <p class="nw-label">About the project</p>
+          <p>NeuralWave investigates deep learning approaches to enhance the resolution of Synthetic Aperture Radar (SAR) imagery while preserving its underlying measurement information. The project explores GPU acceleration for efficient processing, with potential applications in disaster management, maritime surveillance, and infrastructure monitoring.</p>
+        </div>
+      </div>
+      <nav class="nw-toc" aria-label="On this page">
+        <a href="#why">Why SAR</a><a href="#challenge">The challenge</a><a href="#gaps">Research gaps</a><a href="#objectives">Objectives</a><a href="#approach">Approach</a><a href="#evaluation">Evaluation</a><a href="#timeline">Timeline</a><a href="#team">Team</a>
+      </nav>
+    </section>
+
+    <!-- Why SAR -->
+    <section class="container nw-section" id="why">
+      <h2>Why SAR<span class="stop" aria-hidden="true">.</span></h2>
+      <p class="nw-lead">Modern decisions increasingly depend on information about the Earth's surface, from monitoring maritime activity to responding to natural disasters and assessing infrastructure. Yet reliable, detailed imagery is not always possible under real-world conditions.</p>
+
+      <div class="nw-split">
+        <div class="nw-card glass">
+          <p class="nw-label">Seeing the Earth is not always easy</p>
+          <p>Optical satellite imagery provides valuable information, but it depends on several factors:</p>
+          <ul class="nw-list nw-minus">
+            <li>Daylight dependent</li>
+            <li>Cloud sensitive</li>
+            <li>Limited night-time observation</li>
+          </ul>
+          <p class="nw-note">When weather and illumination conditions are unfavourable, conventional optical imagery may not provide the information we need.</p>
+        </div>
+        <div class="nw-card glass nw-card-dark">
+          <p class="nw-label">Synthetic Aperture Radar</p>
+          <p>An active microwave imaging technology that transmits its own signal and measures the echoes returned from the Earth's surface.</p>
+          <div class="nw-pair">
+            <div><h3>Active illumination</h3><p>Acts like a built-in flashlight, allowing it to see in complete darkness.</p></div>
+            <div><h3>Microwave sensing</h3><p>Uses large waves that pass right through clouds, fog and rain to provide all-weather visibility.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="nw-figure glass">
+        <img src="assets/img/neuralwave/sar-geometry-1200.webp" srcset="assets/img/neuralwave/sar-geometry-700.webp 700w, assets/img/neuralwave/sar-geometry-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 760px" width="1200" height="848" alt="SAR imaging geometry: a satellite on its flight path sends radar pulses along the range direction and measures the backscatter from the ground" loading="lazy" decoding="async">
+        <figcaption>How SAR observes the ground: the satellite transmits radar pulses and measures the backscatter returned from the surface.</figcaption>
+      </figure>
+
+      <div class="nw-grid3">
+        <div class="nw-card glass"><span class="nw-num">01</span><h3>Maritime monitoring</h3><p>Detecting and tracking vessels over large areas.</p></div>
+        <div class="nw-card glass"><span class="nw-num">02</span><h3>Disaster response</h3><p>Rapidly identifying flooded and affected areas.</p></div>
+        <div class="nw-card glass"><span class="nw-num">03</span><h3>Infrastructure monitoring</h3><p>Observing structures and changes over time.</p></div>
+      </div>
+      <p class="nw-chain"><span>Reliable observation</span><i aria-hidden="true"></i><span>Reliable information</span><i aria-hidden="true"></i><span>Better decisions</span></p>
+    </section>
+
+    <!-- The challenge -->
+    <section class="container nw-section" id="challenge">
+      <h2>The challenge<span class="stop" aria-hidden="true">.</span></h2>
+      <p class="nw-lead">SAR observes robustly under difficult conditions, but its spatial resolution is constrained by the radar sensing system. Small objects, boundaries and structural details can be hard to distinguish.</p>
+
+      <div class="nw-compare">
+        <div class="nw-card glass">
+          <p class="nw-label">Hardware approach</p>
+          <h3>Increase native sensor resolution</h3>
+          <ul class="nw-list nw-minus">
+            <li>Requires new or modified radar hardware</li>
+            <li>High development and deployment cost</li>
+            <li>Long design, testing and acquisition cycle</li>
+            <li>Cannot improve existing SAR archives</li>
+          </ul>
+        </div>
+        <div class="nw-card glass nw-card-accent">
+          <p class="nw-label">Software approach</p>
+          <h3>Reconstruct finer spatial detail</h3>
+          <ul class="nw-list nw-plus">
+            <li>Uses existing SAR observations</li>
+            <li>No sensor modification required</li>
+            <li>Faster and more scalable to deploy</li>
+            <li>Can enhance existing SAR archives</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nw-split">
+        <div class="nw-card glass">
+          <p class="nw-label">Super-resolution</p>
+          <p>Reconstructs a higher-resolution image from a lower-resolution observation by learning the relationship between low- and high-resolution representations, to recover meaningful detail the original image does not resolve.</p>
+          <p class="nw-chain nw-chain-sm"><span>Low-resolution SAR</span><i aria-hidden="true"></i><span>AI super-resolution</span><i aria-hidden="true"></i><span>Higher-resolution SAR</span></p>
+        </div>
+        <div class="nw-card glass">
+          <p class="nw-label">SAR is a measurement, not a photograph</p>
+          <p>In conventional super-resolution, visual fidelity is often the main goal. A SAR pixel is a radar backscatter measurement that carries physical and statistical information about the scene. Changing it carelessly can improve appearance while altering that information.</p>
+        </div>
+      </div>
+
+      <div class="nw-card glass nw-speckle">
+        <div class="nw-formula" aria-label="Y equals X times F">
+          <span class="nw-eq">Y = X &times; F</span>
+          <span class="nw-eq-key"><b>Y</b> observed SAR &middot; <b>X</b> underlying backscatter &middot; <b>F</b> speckle</span>
+        </div>
+        <div class="nw-speckle-points">
+          <div><span class="nw-num">01</span><p><b>Resolution and speckle are coupled.</b> Sharpening also acts on speckle.</p></div>
+          <div><span class="nw-num">02</span><p><b>Speckle carries information.</b> Its statistics reflect surface scattering.</p></div>
+          <div><span class="nw-num">03</span><p><b>Optical assumptions do not apply.</b> SAR speckle is multiplicative, not additive Gaussian noise. A log transform makes it additive, but introduces a bias that must be corrected.</p></div>
+        </div>
+      </div>
+      <figure class="nw-figure glass">
+        <img src="assets/img/neuralwave/speckle-model-1400.webp" srcset="assets/img/neuralwave/speckle-model-800.webp 800w, assets/img/neuralwave/speckle-model-1400.webp 1400w" sizes="(max-width: 1360px) 100vw, 1100px" width="1400" height="764" alt="The multiplicative SAR speckle model: the underlying backscatter map multiplied by a granular speckle pattern gives the observed SAR image" loading="lazy" decoding="async">
+        <figcaption>The multiplicative speckle model: underlying backscatter (X) &times; granular speckle (F) = observed SAR image (Y).</figcaption>
+      </figure>
+      <p class="nw-callout">Sharper is not automatically better SAR. The reconstructed image must also keep the characteristics that make it a meaningful SAR measurement.</p>
+    </section>
+
+    <!-- Research gaps -->
+    <section class="container nw-section" id="gaps">
+      <h2>Research gaps<span class="stop" aria-hidden="true">.</span></h2>
+      <div class="nw-grid2">
+        <div class="nw-card glass"><span class="nw-num">01</span><h3>Physical properties are lost</h3><p>Existing models focus on visually sharp images but fail to preserve backscatter and speckle statistics during resolution enhancement.</p></div>
+        <div class="nw-card glass"><span class="nw-num">02</span><h3>Generation artifacts and instability</h3><p>GAN-based methods suffer from training instability and can generate hallucinated structures near strong scatterers, which may trigger false alarms.</p></div>
+        <div class="nw-card glass"><span class="nw-num">03</span><h3>No deployment proof</h3><p>GPU acceleration is often claimed, but inference latency, throughput and memory use are rarely measured or reported.</p></div>
+        <div class="nw-card glass"><span class="nw-num">04</span><h3>Lack of ground truth data</h3><p>Perfectly paired low- and high-resolution observations of the same scene do not exist for real SAR, which makes training difficult.</p></div>
+      </div>
+
+      <h3 class="nw-h3">What the literature shows</h3>
+      <div class="nw-table-wrap glass">
+        <table class="nw-table nw-lit">
+          <thead><tr><th scope="col">Approach</th><th scope="col">Key findings</th><th scope="col">Limitation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Classical SAR super-resolution</th><td data-label="Key findings">Interpolation, sparse representation and variational methods introduced SAR-specific reconstruction and speckle modelling.</td><td data-label="Limitation">Limited learning capability and computationally expensive; scale-dependent speckle statistics remain unresolved.</td></tr>
+            <tr><th scope="row">GAN-based SAR super-resolution</th><td data-label="Key findings">SNGAN and LSRGAN improve spatial detail and show the potential of learned SAR super-resolution.</td><td data-label="Limitation">Training instability and hallucinated structures; physical and statistical properties are not explicitly constrained.</td></tr>
+            <tr><th scope="row">SAR statistical / despeckling methods</th><td data-label="Key findings">MONet, G-MONet and related work show that SAR statistics can be built into the loss function, not only evaluated afterwards.</td><td data-label="Limitation">Designed for fixed-resolution despeckling; these losses do not define the correct statistics after &times;2 or &times;4 resolution changes.</td></tr>
+            <tr><th scope="row">Diffusion models</th><td data-label="Key findings">SAR-DDPM, R-DDPM and ECDM work well on SAR data; ResShift shows efficient few-step diffusion for super-resolution.</td><td data-label="Limitation">Applied to SAR despeckling and optical remote-sensing super-resolution, but not to SAR super-resolution in the literature reviewed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="nw-h3">Capability comparison</h3>
+      <p class="nw-swipe">Swipe sideways to see all columns.</p>
+      <div class="nw-table-wrap glass">
+        <table class="nw-table nw-matrix">
+          <thead><tr><th scope="col">Capability</th><th scope="col">Zhang et al. 2023</th><th scope="col">LSRGAN 2024</th><th scope="col">DSRKD / DMSC-GAN</th><th scope="col">MONet / G-MONet</th><th scope="col">SAR-DDPM / R-DDPM / ECDM</th><th scope="col" class="nw-us">NeuralWave</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Task: super-resolution</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No (despeckling)</td><td class="n">No (despeckling)</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Diffusion-based generative model</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Statistical constraint in training loss</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td><td class="n">No</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Statistical constraint under scale change</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Blind / unpaired real-data training</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Simulated + real hybrid dataset for SR</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Measured deployment benchmarks</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="p">Partial</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">Quantisation / TensorRT export</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y nw-us">Yes</td></tr>
+            <tr><th scope="row">SAR-specific evaluation beyond ENL (TCR, MoR, EPD-ROA)</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="p">Partial</td><td class="p">Partial</td><td class="y nw-us">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nw-note">NeuralWave column shows planned capabilities.</p>
+    </section>
+
+    <!-- Objectives -->
+    <section class="container nw-section" id="objectives">
+      <h2>Objectives<span class="stop" aria-hidden="true">.</span></h2>
+      <ol class="nw-steps">
+        <li class="glass"><span class="nw-num">01</span><p>Develop a hybrid GAN-diffusion SAR super-resolution model to stabilise training and minimise artificial hallucinations.</p></li>
+        <li class="glass"><span class="nw-num">02</span><p>Preserve important physical SAR properties during resolution enhancement by developing and validating a novel scale-aware statistical constraint.</p></li>
+        <li class="glass"><span class="nw-num">03</span><p>Build a hybrid training dataset that combines geometrically perfect simulated data with realistic, unpaired real-world SAR imagery.</p></li>
+        <li class="glass"><span class="nw-num">04</span><p>Optimise the final model for practical, fast GPU inference using techniques like structural re-parameterisation and quantisation.</p></li>
+        <li class="glass"><span class="nw-num">05</span><p>Evaluate the system using both SAR-specific physical quality measures and a downstream target-detection task.</p></li>
+      </ol>
+    </section>
+
+    <!-- Approach -->
+    <section class="container nw-section" id="approach">
+      <h2>Proposed approach<span class="stop" aria-hidden="true">.</span></h2>
+      <ol class="nw-pipeline">
+        <li class="glass"><span class="nw-stage">Stage 1</span><h3>Hybrid dataset construction</h3><p>Combines controlled RaySAR simulations with real, unpaired SAR imagery.</p></li>
+        <li class="glass"><span class="nw-stage">Stage 2</span><h3>Adversarial degradation model</h3><p>A GAN learns realistic low-resolution SAR formation instead of relying on artificial downsampling.</p></li>
+        <li class="glass"><span class="nw-stage">Stage 3</span><h3>Log-domain conditional diffusion SR</h3><p>Reconstructs high-resolution detail in the log-intensity domain to handle multiplicative speckle correctly.</p></li>
+        <li class="glass"><span class="nw-stage">Stage 4</span><h3>Scale-aware statistical supervision</h3><p>Custom loss functions enforce physical consistency through the change in resolution.</p></li>
+        <li class="glass"><span class="nw-stage">Stage 5</span><h3>GPU acceleration and deployment</h3><p>Compiles and optimises the model to meet real-time operational thresholds.</p></li>
+      </ol>
+
+      <h3 class="nw-h3">System overview</h3>
+      <p class="nw-swipe">Swipe sideways to see the full diagram.</p>
+      <figure class="nw-sysd glass">
+        <div class="nw-sysd-scroll"><svg class="sysd" viewBox="0 0 1110 1080" role="img" aria-labelledby="sysd-t sysd-d"><title id="sysd-t">NeuralWave system overview</title><desc id="sysd-d">Stage 1 combines RaySAR simulation (paired low and high resolution) and real data (unpaired) into a hybrid dataset. Stage 2, the adversarial degradation model, turns a high-resolution image into a synthetic low-resolution image through a blur kernel module, additive noise and spatially adaptive multiplicative noise, with PatchGAN discriminator D1. Stage 3 applies a logarithmic transform, a conditional diffusion U-Net (ResShift) checked by auxiliary discriminator D2, an inverse log transform with bias correction, and produces the super-resolved output. Stage 4 losses for speckle distribution, radiometry, point targets and ratio images supervise the U-Net. Stage 5 applies structural re-parameterization, knowledge distillation, FP16 or INT8 quantization and TensorRT export, reporting latency, FPS and VRAM. Downstream validation runs YOLOv8 detection on MSAR to measure the mAP improvement.</desc><defs><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b72c4"/></marker><marker id="m-sal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d38b6e"/></marker><marker id="m-lav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b87e3"/></marker><marker id="m-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f9a62"/></marker><marker id="m-gld" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9a040"/></marker><marker id="m-pnk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d784a3"/></marker></defs><rect class="sb" x="20" y="20" width="545" height="175" rx="10" fill="#eef3fc" stroke="#a9c0ea"/><text class="t-st" x="40" y="47">Stage 1: Hybrid Dataset Construction</text><rect class="sn" x="50" y="70" width="198" height="48" rx="7" fill="#ffffff" stroke="#b9cbee"/><text class="t-n" x="149" y="90">RaySAR Simulation</text><text class="t-s" x="149" y="107">Paired LR / HR</text><rect class="sn" x="50" y="128" width="198" height="48" rx="7" fill="#ffffff" stroke="#b9cbee"/><text class="t-n" x="149" y="148">Real Data</text><text class="t-s" x="149" y="165">Unpaired LR / HR</text><path class="sn" d="M374 82V158A81 13 0 0 0 536 158V82" fill="#e2ebfb" stroke="#8eaae2"/><ellipse class="sn" cx="455" cy="82" rx="81" ry="13" fill="#f2f6fe" stroke="#8eaae2"/><text class="t-n" x="455" y="132">Hybrid Dataset</text><rect class="sb" x="20" y="220" width="316" height="432" rx="10" fill="#fbf0ec" stroke="#e7bba8"/><text class="t-st" x="40" y="247">Stage 2: Adversarial Degradation Model</text><rect class="sn" x="50" y="268" width="162" height="44" rx="7" fill="#ffffff" stroke="#e9c3b3"/><text class="t-n" x="131" y="294.5">High-Resolution Image</text><rect class="sn" x="50" y="344" width="162" height="44" rx="7" fill="#ffffff" stroke="#e9c3b3"/><text class="t-n" x="131" y="370.5">Kernel Module: Blur</text><rect class="sn" x="50" y="420" width="162" height="44" rx="7" fill="#ffffff" stroke="#e9c3b3"/><text class="t-n" x="131" y="446.5">Additive Noise</text><rect class="sn" x="50" y="496" width="162" height="56" rx="7" fill="#ffffff" stroke="#e9c3b3"/><text class="t-n" x="131" y="520">Multiplicative Noise</text><text class="t-s" x="131" y="537">Spatially Adaptive Gamma</text><rect class="sn" x="50" y="582" width="162" height="52" rx="7" fill="#f7ddd2" stroke="#d99a80"/><text class="t-n" x="131" y="604">Synthetic</text><text class="t-n" x="131" y="621">Low-Resolution Image</text><polygon class="sn" points="283,388 323,428 283,468 243,428" fill="#ffffff" stroke="#d99a80"/><text class="t-d" x="283" y="425">PatchGAN</text><text class="t-d" x="283" y="439">D1</text><rect class="sb" x="372" y="220" width="347" height="432" rx="10" fill="#f3f1fc" stroke="#c7bcef"/><text class="t-st" x="392" y="247">Stage 3: Log-Domain Conditional Diffusion SR</text><rect class="sn" x="398" y="270" width="186" height="44" rx="7" fill="#ffffff" stroke="#cfc4f2"/><text class="t-n" x="491" y="296.5">Logarithmic Transform</text><rect class="sn" x="398" y="350" width="186" height="60" rx="7" fill="#e8e3fb" stroke="#a996e6"/><text class="t-n" x="491" y="376">Conditional Diffusion U-Net</text><text class="t-s" x="491" y="393">ResShift</text><rect class="sn" x="398" y="450" width="186" height="54" rx="7" fill="#ffffff" stroke="#cfc4f2"/><text class="t-n" x="491" y="473">Inverse Log Transform</text><text class="t-n" x="491" y="490">&amp; Bias Correction</text><rect class="sn" x="398" y="544" width="186" height="46" rx="7" fill="#e8e3fb" stroke="#a996e6"/><text class="t-n" x="491" y="571.5">Super-Resolved Output</text><polygon class="sn" points="656,336 700,380 656,424 612,380" fill="#ffffff" stroke="#a996e6"/><text class="t-d" x="656" y="370">Auxiliary</text><text class="t-d" x="656" y="383">Discriminator</text><text class="t-d" x="656" y="396">D2</text><rect class="sb" x="750" y="220" width="338" height="432" rx="10" fill="#eef8f2" stroke="#aedcc0"/><text class="t-st" x="770" y="247">Stage 4: Scale-Aware Statistical Supervision</text><rect class="sn" x="804" y="278" width="216" height="48" rx="7" fill="#ffffff" stroke="#9fd3b3"/><text class="t-n" x="912" y="307">L<tspan class="t-sub" dy="4">stat</tspan><tspan dy="-4"> &#8212; Speckle Distribution</tspan></text><rect class="sn" x="804" y="359" width="216" height="48" rx="7" fill="#ffffff" stroke="#9fd3b3"/><text class="t-n" x="912" y="388">L<tspan class="t-sub" dy="4">radio</tspan><tspan dy="-4"> &#8212; Radiometric Loss</tspan></text><rect class="sn" x="804" y="440" width="216" height="48" rx="7" fill="#ffffff" stroke="#9fd3b3"/><text class="t-n" x="912" y="469">L<tspan class="t-sub" dy="4">point</tspan><tspan dy="-4"> &#8212; Point-Target Loss</tspan></text><rect class="sn" x="804" y="521" width="216" height="48" rx="7" fill="#ffffff" stroke="#9fd3b3"/><text class="t-n" x="912" y="550">L<tspan class="t-sub" dy="4">ratio</tspan><tspan dy="-4"> &#8212; Ratio-Image Loss</tspan></text><rect class="sb" x="20" y="690" width="696" height="182" rx="10" fill="#fcf9ec" stroke="#ead79d"/><text class="t-st" x="40" y="717">Stage 5: GPU Acceleration &amp; Deployment</text><rect class="sn" x="50" y="752" width="128" height="60" rx="7" fill="#ffffff" stroke="#e2cd8a"/><text class="t-n" x="114" y="778">A. Structural</text><text class="t-n" x="114" y="795">Re-parameterization</text><rect class="sn" x="200" y="752" width="118" height="60" rx="7" fill="#ffffff" stroke="#e2cd8a"/><text class="t-n" x="259" y="778">B. Knowledge</text><text class="t-n" x="259" y="795">Distillation</text><rect class="sn" x="340" y="752" width="126" height="60" rx="7" fill="#ffffff" stroke="#e2cd8a"/><text class="t-n" x="403" y="778">C. FP16 / INT8</text><text class="t-n" x="403" y="795">Quantization</text><rect class="sn" x="488" y="752" width="118" height="60" rx="7" fill="#f5ebc4" stroke="#d4b153"/><text class="t-n" x="547" y="778">D. TensorRT</text><text class="t-n" x="547" y="795">Export</text><path class="sn" d="M754 708H1070V784Q991 770 912 784T754 784Z" fill="#fdfbf1" stroke="#d8bf6e"/><text class="t-n" x="912" y="742">Measured Metrics</text><text class="t-s" x="912" y="760">Latency &#183; FPS &#183; VRAM</text><rect class="sb" x="20" y="906" width="696" height="154" rx="10" fill="#fcf0f4" stroke="#eab3c6"/><text class="t-st" x="40" y="933">Downstream Validation</text><rect class="sn" x="76" y="960" width="234" height="58" rx="7" fill="#ffffff" stroke="#e7a9c0"/><text class="t-n" x="193" y="985">YOLOv8 Detection on</text><text class="t-n" x="193" y="1002">MSAR</text><rect class="sn" x="418" y="960" width="234" height="58" rx="7" fill="#f8dde7" stroke="#d98aa8"/><text class="t-n" x="535" y="985">mAP Improvement</text><text class="t-n" x="535" y="1002">Measurement</text><path class="ln" d="M248 94H310V114H371" stroke="#4b72c4" marker-end="url(#m-blue)"/><path class="ln" d="M248 152H310V128H371" stroke="#4b72c4" marker-end="url(#m-blue)"/><path class="ln" d="M455 171V207H131V265" stroke="#4b72c4" marker-end="url(#m-blue)"/><path class="ln" d="M131 312V341" stroke="#d38b6e" marker-end="url(#m-sal)"/><path class="ln" d="M131 388V417" stroke="#d38b6e" marker-end="url(#m-sal)"/><path class="ln" d="M131 464V493" stroke="#d38b6e" marker-end="url(#m-sal)"/><path class="ln" d="M131 552V579" stroke="#d38b6e" marker-end="url(#m-sal)"/><path class="ln dash" d="M212 290H283V385" stroke="#d38b6e" marker-end="url(#m-sal)"/><path class="ln dash" d="M212 600H283V471" stroke="#d38b6e" marker-end="url(#m-sal)"/><path class="ln" d="M212 622H354V292H395" stroke="#4b72c4" marker-end="url(#m-blue)"/><path class="ln" d="M491 314V347" stroke="#9b87e3" marker-end="url(#m-lav)"/><path class="ln" d="M491 410V447" stroke="#9b87e3" marker-end="url(#m-lav)"/><path class="ln" d="M491 504V541" stroke="#9b87e3" marker-end="url(#m-lav)"/><path class="ln dash" d="M584 368H622" stroke="#9b87e3" marker-end="url(#m-lav)"/><path class="ln dash" d="M750 444H600V398H589" stroke="#3f9a62" marker-end="url(#m-grn)"/><rect x="628" y="436" width="68" height="17" rx="4" fill="#f3f1fc"/><text class="t-lbl" x="662" y="448">supervises</text><path class="ln" d="M491 590V672H114V749" stroke="#4b72c4" marker-end="url(#m-blue)"/><path class="ln" d="M178 782H197" stroke="#c9a040" marker-end="url(#m-gld)"/><path class="ln" d="M318 782H337" stroke="#c9a040" marker-end="url(#m-gld)"/><path class="ln" d="M466 782H485" stroke="#c9a040" marker-end="url(#m-gld)"/><path class="ln" d="M606 782H730V752H751" stroke="#c9a040" marker-end="url(#m-gld)"/><path class="ln" d="M547 812V944H193V957" stroke="#4b72c4" marker-end="url(#m-blue)"/><path class="ln" d="M310 989H415" stroke="#d784a3" marker-end="url(#m-pnk)"/></svg></div>
+      </figure>
+
+      <div class="nw-card glass nw-card-dark nw-innovation">
+        <p class="nw-label">Core innovation</p>
+        <h3>Scale-aware statistical constraints</h3>
+        <p>Existing speckle constraints are designed for despeckling, which assumes the spatial resolution stays the same. Super-resolution changes the spatial scale, so the speckle correlation length and the effective number of looks change too. That requires a newly derived target distribution, <span class="nw-mono">L<sub>target</sub>(s, L<sub>in</sub>)</span>.</p>
+        <div class="nw-pair">
+          <div><h4>Radiometric consistency loss</h4><p>Ensures the super-resolved image conserves energy when compared back to the low-resolution input.</p></div>
+          <div><h4>Point-target preservation loss</h4><p>Penalises smoothing of strong scatterers, keeping the peak-to-background contrast around critical targets such as ships.</p></div>
+        </div>
+      </div>
+
+      <div class="nw-split">
+        <div class="nw-card glass">
+          <p class="nw-label">Dataset strategy</p>
+          <h3>A hybrid approach</h3>
+          <ul class="nw-list">
+            <li><b>Simulated data (RaySAR):</b> precisely matched low- and high-resolution pairs to learn geometric and structural reconstruction.</li>
+            <li><b>Real SAR imagery:</b> datasets such as HRSID, Sentinel-1, LS-SSDD, MSAR and SSDD teach realistic radiometry and genuine speckle behaviour.</li>
+            <li><b>Two-stage training:</b> pre-train on simulated data for geometric stability, then fine-tune on real data so outputs behave like true SAR measurements.</li>
+          </ul>
+        </div>
+        <div class="nw-card glass">
+          <p class="nw-label">Deployment optimisation &amp; GPU acceleration</p>
+          <h3>GPU acceleration</h3>
+          <ul class="nw-list">
+            <li><b>Structural re-parameterisation:</b> train with multi-branch blocks that collapse into a fast single-branch structure for inference.</li>
+            <li><b>Step reduction and distillation:</b> cut diffusion sampling from hundreds of steps to about 15.</li>
+            <li><b>Quantisation and TensorRT:</b> FP16/INT8 precision and an optimised graph for higher throughput and lower memory use.</li>
+            <li><b>Verified benchmarks:</b> measured against real-world thresholds, aiming for interactive use or streaming at 24 FPS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation and scope -->
+    <section class="container nw-section" id="evaluation">
+      <h2>Evaluation<span class="stop" aria-hidden="true">.</span></h2>
+      <div class="nw-grid2">
+        <div class="nw-card glass"><h3>Reference metrics</h3><p>On simulated data, standard pixel-level metrics: PSNR, SSIM and LPIPS.</p></div>
+        <div class="nw-card glass"><h3>Physical integrity metrics</h3><p>On real data: Equivalent Number of Looks (ENL), Target-to-Clutter Ratio (TCR), Mean of Ratio (MoR) and edge preservation (EPD-ROA).</p></div>
+        <div class="nw-card glass"><h3>Downstream task performance</h3><p>Super-resolved imagery passed through a YOLOv8 detector to measure mean average precision (mAP) gains on the MSAR dataset.</p></div>
+        <div class="nw-card glass"><h3>Strict baselines</h3><p>Compared with leading models under matched parameters and training budgets, to isolate the real architectural advantage.</p></div>
+      </div>
+
+      <h3 class="nw-h3">Scope</h3>
+      <div class="nw-split">
+        <div class="nw-card glass">
+          <p class="nw-label">Start &middot; Single-image processing</p>
+          <p>Single-image SAR super-resolution at 2&times; and 4&times; on grayscale amplitude imagery, with the hybrid architecture, scale-aware constraints, downstream validation and measured GPU benchmarks.</p>
+        </div>
+        <div class="nw-card glass">
+          <p class="nw-label">Extend &middot; Video SAR (ViSAR) processing</p>
+          <p>Once the single-image framework is validated, extend it to Video SAR (ViSAR) with temporal-consistency objectives and inter-frame alignment under changing SAR geometry.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="container nw-section" id="timeline">
+      <h2>Timeline<span class="stop" aria-hidden="true">.</span></h2>
+      <p class="nw-lead">August 2026 to May 2027.</p>
+      <div class="nw-gantt-wrap glass">
+        <div class="nw-gantt" role="table" aria-label="Project schedule">
+          <div class="g-head" role="row"><span class="g-label" role="columnheader">Phase</span><span role="columnheader">Aug</span><span role="columnheader">Sep</span><span role="columnheader">Oct</span><span role="columnheader">Nov</span><span role="columnheader">Dec</span><span role="columnheader">Jan</span><span role="columnheader">Feb</span><span role="columnheader">Mar</span><span role="columnheader">Apr</span><span role="columnheader">May</span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Literature and setup <small>1 Aug &ndash; 31 Aug</small></span><span class="g-bar k-found g-p1" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Dataset construction <small>1 Sep &ndash; 31 Oct</small></span><span class="g-bar k-found g-p2" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Baseline reproduction <small>15 Sep &ndash; 15 Nov</small></span><span class="g-bar k-found g-p3" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Core architecture <small>20 Oct &ndash; 9 Jan</small></span><span class="g-bar k-core g-p4" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Statistical constraints <small>15 Nov &ndash; 28 Feb</small></span><span class="g-bar k-core g-p5" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">GPU optimisation <small>1 Feb &ndash; 31 Mar</small></span><span class="g-bar k-dep g-p6" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Evaluation and ablation <small>20 Feb &ndash; 25 Apr</small></span><span class="g-bar k-dep g-p7" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Progress report <small>20 Dec &ndash; 11 Jan</small></span><span class="g-bar k-write g-p8a" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Poster preparation <small>20 Feb &ndash; 9 Mar</small></span><span class="g-bar k-write g-p8b" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Final thesis writing <small>25 Mar &ndash; 1 May</small></span><span class="g-bar k-write g-p8c" role="cell"></span></div>
+          <div class="g-row g-sep" role="row"><span class="g-label" role="rowheader">Proposal report and talk <small>17 Aug &ndash; 28 Aug</small></span><span class="g-bar k-assess g-a1" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Progress report and talk <small>11 Jan &ndash; 22 Jan</small></span><span class="g-bar k-assess g-a2" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Poster and showcase <small>11 Mar &ndash; 31 Mar</small></span><span class="g-bar k-assess g-a3" role="cell"></span></div>
+          <div class="g-row" role="row"><span class="g-label" role="rowheader">Final evaluation <small>3 May &ndash; 14 May</small></span><span class="g-bar k-assess g-a4" role="cell"></span></div>
+        </div>
+      </div>
+      <ul class="nw-legend">
+        <li><span class="k-found"></span>Foundation</li><li><span class="k-core"></span>Core research</li><li><span class="k-dep"></span>Deployment</li><li><span class="k-write"></span>Writing</li><li><span class="k-assess"></span>Assessed</li>
+      </ul>
+    </section>
+
+    <!-- Team -->
+    <section class="container nw-section" id="team">
+      <h2>Team<span class="stop" aria-hidden="true">.</span></h2>
+      <div class="nw-team">
+        <div class="nw-card glass">
+          <p class="nw-label">Group members</p>
+          <ul class="nw-people">
+            <li>Rathnayaka R.R.M.</li>
+            <li>Jayasinghe M.M.S.</li>
+            <li class="nw-me">Jayakody J.A.U.C.</li>
+            <li>Hendalage D.S.D.</li>
+          </ul>
+        </div>
+        <div class="nw-card glass">
+          <p class="nw-label">Supervisor</p>
+          <p class="nw-person">Dr. Adeesha Wijayasiri</p>
+          <p class="nw-note">Department of Computer Science &amp; Engineering, University of Moratuwa</p>
+        </div>
+      </div>
+
+      <details class="nw-refs glass">
+        <summary>References (36)</summary>
+        <ol>
+          <li>Zhang, C., Zhang, Z., Deng, Y., Zhang, Y., Chong, M., Tan, Y. &amp; Liu, P. (2023). Blind Super-Resolution for SAR Images with Speckle Noise Based on Deep Learning Probabilistic Degradation Model and SAR Priors. <i>Remote Sensing</i>, 15(2), 330.</li>
+          <li>Zheng, C. et al. (2019). Self-normalizing generative adversarial network for super-resolution reconstruction of SAR images. <i>IGARSS 2019</i>, 1911&ndash;1914.</li>
+          <li>Jiang, N., Zhao, W., Wang, H., Luo, H., Chen, Z. &amp; Zhu, J. (2024). Lightweight Super-Resolution Generative Adversarial Network for SAR Images. <i>Remote Sensing</i>, 16(10), 1788.</li>
+          <li>Liu, Z., Wang, S., Li, Y., Gu, Y. &amp; Yu, Q. (2024). DSRKD: Joint despeckling and super-resolution of SAR images via knowledge distillation. <i>IEEE TGRS</i>, 62, 1&ndash;13.</li>
+          <li>Kong, Y. &amp; Liu, S. (2024). DMSC-GAN: A c-GAN-Based Framework for Super-Resolution Reconstruction of SAR Images. <i>Remote Sensing</i>, 16(1), 50.</li>
+          <li>Perera, M.V., Nair, N.G., Bandara, W.G.C. &amp; Patel, V.M. (2023). SAR despeckling using a denoising diffusion probabilistic model. <i>IEEE GRSL</i>, 20, 1&ndash;5.</li>
+          <li>SAR Despeckling via Regional Denoising Diffusion Probabilistic Model (R-DDPM). arXiv:2401.03122.</li>
+          <li>Guo, Z., Hu, W., Zheng, S., Zhang, B., Zhou, M., Peng, J., Yao, Z. &amp; Feng, M. (2025). Efficient Conditional Diffusion Model for SAR Despeckling. <i>Remote Sensing</i>, 17(17), 2970.</li>
+          <li>Vitale, S., Ferraioli, G. &amp; Pascazio, V. (2020). Multi-Objective CNN Based Algorithm for SAR Despeckling (MONet). arXiv:2006.09050.</li>
+          <li>Vitale, S., Ferraioli, G. &amp; Pascazio, V. (2022). InSAR-MONet: Interferometric SAR phase denoising using a multi-objective neural network. <i>IEEE TGRS</i>.</li>
+          <li>SAR Despeckling using Multi-Objective Neural Network Trained with Generic Statistical Samples (G-MONet) (2023).</li>
+          <li>Purely Speckled Intensity Images Need for SAR Despeckling with SDS-SAR. arXiv:2308.05975.</li>
+          <li>Dalsasso, E., Denis, L. &amp; Tupin, F. (2020). SAR2SAR: A self-supervised despeckling algorithm for SAR images. arXiv:2006.15037.</li>
+          <li>Chierchia, G., Cozzolino, D., Poggi, G. &amp; Verdoliva, L. (2017). SAR image despeckling through convolutional neural networks. <i>IGARSS 2017</i>, 5438&ndash;5441.</li>
+          <li>Dong, C., Loy, C.C., He, K. &amp; Tang, X. (2014). Learning a deep convolutional network for image super-resolution. <i>ECCV 2014</i>, 184&ndash;199.</li>
+          <li>Ledig, C. et al. (2017). Photo-realistic single image super-resolution using a generative adversarial network. <i>CVPR 2017</i>, 4681&ndash;4690.</li>
+          <li>Wang, X., Xie, L., Dong, C. &amp; Shan, Y. (2021). Real-ESRGAN: Training real-world blind super-resolution with pure synthetic data. <i>ICCV 2021</i>, 1905&ndash;1914.</li>
+          <li>Luo, Z., Huang, Y., Li, S., Wang, L. &amp; Tan, T. (2022). Learning the degradation distribution for blind image super-resolution (PDM-SR). <i>CVPR 2022</i>, 6063&ndash;6072.</li>
+          <li>Zhu, J.-Y., Park, T., Isola, P. &amp; Efros, A.A. (2017). Unpaired image-to-image translation using cycle-consistent adversarial networks. <i>ICCV 2017</i>, 2223&ndash;2232.</li>
+          <li>Yue, Z., Wang, J. &amp; Loy, C.C. (2023). ResShift: Efficient diffusion model for image super-resolution by residual shifting. <i>NeurIPS 2023</i>.</li>
+          <li>Song, J., Meng, C. &amp; Ermon, S. (2021). Denoising diffusion implicit models (DDIM). <i>ICLR 2021</i>.</li>
+          <li>Shang, S. et al. (2024). ResDiff: Combining CNN and diffusion model for image super-resolution. <i>AAAI 2024</i>.</li>
+          <li>Kuznedelev, D. et al. (2024). Does Diffusion Beat GAN in Image Super Resolution? arXiv:2405.17261.</li>
+          <li>Goodman, J.W. (1976). Some fundamental properties of speckle. <i>JOSA</i>, 66(11), 1145&ndash;1150.</li>
+          <li>Oliver, C. &amp; Quegan, S. (2004). <i>Understanding Synthetic Aperture Radar Images</i>. SciTech Publishing.</li>
+          <li>Auer, S., Bamler, R. &amp; Reinartz, P. (2016). RaySAR &mdash; 3D SAR simulator: Now open source. <i>IGARSS 2016</i>, 6730&ndash;6733.</li>
+          <li>Wijayasiri, A., Banerjee, T., Ranka, S., Sahni, S. &amp; Schmalz, M. (2018). Dynamic data-driven SAR image reconstruction using multiple GPUs. <i>IEEE JSTARS</i>, 11(11), 4326&ndash;4338.</li>
+          <li>Wijayasiri, A., Banerjee, T., Ranka, S., Sahni, S. &amp; Schmalz, M. (2017). Parallel dynamic data driven approaches for synthetic aperture radar. <i>HiPC 2017</i>, 193&ndash;202.</li>
+          <li>Ding, X., Zhang, X., Ma, N., Han, J., Ding, G. &amp; Sun, J. (2021). RepVGG: Making VGG-style ConvNets great again. <i>CVPR 2021</i>, 13733&ndash;13742.</li>
+          <li>Xia, R. et al. (2022). CRTransSar: A visual transformer for SAR ship detection (MSAR dataset). <i>Remote Sensing</i>, 14(6), 1488.</li>
+          <li>Torres, R. et al. (2012). GMES Sentinel-1 mission. <i>Remote Sensing of Environment</i>, 120, 9&ndash;24.</li>
+          <li>Wei, S., Zeng, X., Qu, Q., Wang, M., Su, H. &amp; Shi, J. (2020). HRSID: A high-resolution SAR images dataset for ship detection and instance segmentation. <i>IEEE Access</i>, 8, 120234&ndash;120254.</li>
+          <li>Zhang, T. et al. (2020). LS-SSDD-v1.0: A deep learning dataset dedicated to small ship detection from large-scale Sentinel-1 SAR images. <i>Remote Sensing</i>, 12(18), 2997.</li>
+          <li>Jocher, G., Chaurasia, A. &amp; Qiu, J. (2023). Ultralytics YOLOv8.</li>
+          <li>Hu, E.J. et al. (2022). LoRA: Low-rank adaptation of large language models. <i>ICLR 2022</i>.</li>
+          <li>Wang, J. et al. (2025). Video Synthetic Aperture Radar Techniques: A Retrospective and Prospective Overview. <i>IEEE Geoscience and Remote Sensing Magazine</i>.</li>
+        </ol>
+      </details>
+
+      <p class="nw-note nw-lock">This page summarises the research proposal. Results will be shared after publication.</p>
+      <p class="nw-backline"><a class="nw-back" href="index.html#research">Back to portfolio</a></p>
+    </section>
+  </main>
+
+  <footer class="container footer nw-footer">
+    <span>&copy; 2026 Umesha Jayakody</span>
+    <span>No cookies &middot; No trackers</span>
+  </footer>
+</body>
+</html>
