@@ -865,7 +865,7 @@ body::before { opacity: .035; }
 .game-station-dialog .dlg-thumbs button { width: 72px; aspect-ratio: 585 / 1266; opacity: .8; }
 .game-station-dialog .dlg-thumbs button img { object-fit: contain; object-position: center; }
 .game-station-dialog .dlg-thumbs button:hover, .game-station-dialog .dlg-thumbs button[aria-selected="true"] { opacity: 1; }
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .project.game-station { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .game-station-gallery { width: 100%; max-width: 680px; margin-inline: auto; }
 }
