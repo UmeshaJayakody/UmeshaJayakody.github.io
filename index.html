@@ -250,7 +250,7 @@
             <div class="xp-when">
               <span class="pill">In progress</span>
               <span class="xp-where">Research</span>
-              <span class="xp-mark xp-logo"><img src="assets/img/experience/neuralwave.webp?v=81" alt="NeuralWave logo" width="661" height="89" loading="lazy" decoding="async"></span>
+              <span class="xp-mark xp-logo"><img src="assets/img/experience/neuralwave.svg" alt="NeuralWave logo" width="344" height="89" loading="lazy" decoding="async"></span>
             </div>
           </div>
           <p class="xp-summary">NeuralWave investigates deep learning approaches to enhance the resolution of Synthetic Aperture Radar (SAR) imagery while preserving its underlying measurement information. The project explores GPU acceleration for efficient processing, with potential applications in disaster management, maritime surveillance, and infrastructure monitoring.</p>
@@ -320,6 +320,7 @@
       <div class="filters reveal" role="group" aria-label="Filter projects">
         <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filter" type="button" data-filter="web" aria-pressed="false">Full-stack web</button>
+        <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
         <button class="filter" type="button" data-filter="distributed" aria-pressed="false">Distributed systems</button>
         <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; IoT</button>
         <button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems &amp; languages</button>
@@ -339,7 +340,7 @@
             <ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>Kafka</li><li>PostgreSQL</li><li>Next.js</li></ul>
             <div class="project-links">
               <button class="link-btn" type="button" data-open>Open <svg class="i"><use href="#i-arrow-ur"/></svg></button>
-              <span class="tag-private"><svg class="i"><use href="#i-lock"/></svg> Private repository</span>
+              <a class="icon-link" href="https://github.com/UmeshaJayakody/MarketWave" target="_blank" rel="noopener noreferrer" aria-label="MarketWave source code"><svg class="i"><use href="#i-github"/></svg></a>
             </div>
           </div>
           <template class="details">
@@ -803,6 +804,79 @@
             </ul>
             <h4>Stack</h4>
             <ul class="chips"><li>VHDL</li><li>Xilinx Vivado</li><li>Basys 3 · Artix-7</li><li>RTL design</li><li>Register bank</li><li>Instruction decoding</li><li>Program ROM</li><li>Two&#8217;s-complement arithmetic</li><li>FPGA validation</li></ul>
+          </template>
+        </article>
+
+        <!-- Game Station -->
+        <article class="project panel reveal game-station" data-cat="mobile" id="project-game-station">
+          <div class="project-body">
+            <p class="project-kind">Flutter &middot; Android &middot; In development</p>
+            <h3>Game Station</h3>
+            <p>An offline Android board-game collection built with Flutter and Dart, bringing Tic-Tac-Toe, Four in a Row, Ludo, and Checkers into one shared experience. Challenge on-device computer opponents at three difficulty levels or share a phone with friends in pass-and-play matches. A reusable match system connects local saves, undo, hints, rewards, and animated boards, with Pip as the robot host.</p>
+            <ul class="game-station-highlights">
+              <li><strong>Play your way:</strong> computer opponents or same-device multiplayer, with two to four players depending on the game.</li>
+              <li><strong>Pick up where you left off:</strong> local autosave, Continue, Quick Play, undo, and hints.</li>
+              <li><strong>Make it yours:</strong> custom boards and pieces, animated dice, trophies, and daily rewards.</li>
+            </ul>
+            <ul class="chips"><li>Flutter</li><li>Dart</li><li>Android</li><li>Minimax AI</li><li>Local saves</li></ul>
+            <p class="game-station-note">Four games playable now. The roadmap targets 20 main games, with classic Tic-Tac-Toe as an extra.</p>
+            <div class="project-links">
+              <button class="link-btn" type="button" data-open>Explore project</button>
+              <span class="tag-private"><svg class="i"><use href="#i-lock"/></svg> Private repository</span>
+            </div>
+          </div>
+          <div class="game-station-gallery" role="group" aria-label="Game Station app screenshots">
+            <figure>
+              <button class="game-station-shot" type="button" data-open data-shot="0" aria-label="Enlarge Game Station game hub screenshot">
+                <img src="assets/img/projects/game-station/hub.png" alt="Game Station hub with Pip, Quick Play, and the four playable board games" width="585" height="1266" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure>
+              <button class="game-station-shot" type="button" data-open data-shot="1" aria-label="Enlarge Game Station Ludo screenshot">
+                <img src="assets/img/projects/game-station/ludo.png" alt="Game Station Ludo board with four players, animated dice, undo, and hints" width="585" height="1266" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure>
+              <button class="game-station-shot" type="button" data-open data-shot="2" aria-label="Enlarge Game Station Checkers screenshot">
+                <img src="assets/img/projects/game-station/checkers.png" alt="Game Station Checkers match with legal landing squares highlighted" width="585" height="1266" loading="lazy" decoding="async">
+              </button>
+            </figure>
+          </div>
+          <template class="details">
+            <div class="d-gallery">
+              <img src="assets/img/projects/game-station/hub.png" alt="Game Station hub with Pip, Quick Play, and the playable game collection" width="585" height="1266">
+              <img src="assets/img/projects/game-station/ludo.png" alt="Four-player Ludo match with animated dice, undo, and hints" width="585" height="1266">
+              <img src="assets/img/projects/game-station/checkers.png" alt="Checkers board with legal landing squares highlighted" width="585" height="1266">
+              <img src="assets/img/projects/game-station/four-in-a-row.png" alt="Four in a Row match against Pip" width="585" height="1266">
+              <img src="assets/img/projects/game-station/tic-tac-toe.png" alt="Tic-Tac-Toe match against the computer on Hard difficulty" width="585" height="1266">
+              <img src="assets/img/projects/game-station/store.png" alt="Cosmetic store with menu skins and a live board preview" width="585" height="1266">
+              <img src="assets/img/projects/game-station/checkers-setup.png" alt="Checkers setup with Classic and Flying kings rules, player seats, and difficulty" width="585" height="1266">
+              <img src="assets/img/projects/game-station/settings.png" alt="Settings for audio, vibration, move hints, colour-blind marks, and computer speed" width="585" height="1266">
+              <img src="assets/img/projects/game-station/trophies.png" alt="Trophy collection with bronze, silver, and gold rewards for the four playable games" width="585" height="1266">
+              <img src="assets/img/projects/game-station/store-premium.png" alt="Premium store with optional VIP, ad removal, coin packs, and purchase restore" width="585" height="1266">
+            </div>
+            <p class="d-lead">Game Station is a modular Android board-game collection combining game-specific rules and computer opponents with a consistent match experience. Flutter provides the hub, animated boards, setup screens, store, settings, and trophies, while pure Dart modules implement each game&#8217;s rules, state, and AI. The shared match system coordinates turns, saves, assistance, rewards, and presentation so additional games can reuse those systems.</p>
+            <h4>Game collection and player experience</h4>
+            <ul class="d-list">
+              <li><strong>Computer and local multiplayer:</strong> Tic-Tac-Toe, Four in a Row, Ludo, and Checkers support Easy, Medium, and Hard computer opponents alongside pass-and-play on one device. Ludo supports two to four players; the other games support two.</li>
+              <li><strong>Game-specific rules:</strong> Four in a Row includes aiming previews and highlighted winning lines. Ludo offers Classic and Quick modes, while Checkers supports Classic or Flying kings, compulsory captures, multi-jumps, and promotion.</li>
+              <li><strong>Match continuity and assistance:</strong> matches autosave locally and can be resumed through Continue or Quick Play. Undo, hints, how-to-play instructions, and adjustable computer speed support different playing preferences.</li>
+              <li><strong>Progression and customisation:</strong> players earn coins, collect bronze, silver, and gold trophies, and receive daily login rewards. Menu skins, tables, boards, piece sets, and dice share a cosmetic system with live previews and optional rewarded trials.</li>
+              <li><strong>Animated presentation:</strong> custom-painted boards, moving pieces, 3D dice, confetti, generated sound effects, music, and haptics accompany gameplay, with Pip as the station&#8217;s robot host.</li>
+              <li><strong>Player preferences:</strong> settings include colour-blind marks, move hints, audio and vibration controls, and computer speed. Onboarding and difficulty suggestions tailor the initial playing experience.</li>
+            </ul>
+            <h4>Application architecture and verification</h4>
+            <ul class="d-list">
+              <li><strong>Independent game modules:</strong> rules and AI live in pure Dart, separate from Flutter. Each playable game supplies a <code>GameModule</code> containing its rules, AI, state codec, instructions, and board widget; games without a registered module remain unavailable in the hub.</li>
+              <li><strong>Shared match orchestration:</strong> a common controller coordinates turns, computer scheduling, undo and hints, local saves, rewards, sounds, and ads. The interface uses <code>ChangeNotifier</code>, inherited scopes, and custom painters, with local persistence through shared preferences.</li>
+              <li><strong>Reusable AI infrastructure:</strong> intensive computer-player work runs in an isolate. Checkers and Four in a Row share a minimax engine, while a separate AI arena reports wins, draws, losses, and Hard move timings.</li>
+              <li><strong>Rules, flow, and visual coverage:</strong> tests cover game rules, AI, match control, economy, ad policy, and app/game flows. Flutter widget tests also capture the app screenshots, with separate tools for previewing board styles, dice, and Pip, and for generating audio.</li>
+              <li><strong>Android integrations:</strong> <code>flame_audio</code> supports audio playback, while AdMob test ads and Google Play purchases provide optional rewarded videos, ad removal, VIP, and coin packs. These integrations require network access; gameplay itself runs offline.</li>
+            </ul>
+            <h4>Current scope</h4>
+            <p class="d-note">In development: four games are currently playable. The roadmap targets 20 main games, with classic Tic-Tac-Toe included as an extra. Snakes &amp; Ladders has rules and unit tests but is not yet playable from the hub. Progress stays on the device; online multiplayer and cloud saves are not implemented.</p>
+            <h4>Stack</h4>
+            <ul class="chips"><li>Flutter</li><li>Dart</li><li>Android</li><li>Pure Dart game rules</li><li>Minimax AI</li><li>Isolates</li><li>CustomPainter</li><li>ChangeNotifier</li><li>Shared preferences</li><li>flame_audio</li><li>AdMob</li><li>Google Play Billing</li><li>Flutter widget tests</li></ul>
           </template>
         </article>
 

@@ -13,7 +13,7 @@
 .nw-home img { display: block; width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 10px 22px -12px rgb(20 24 15 / .7); }
 
 /* hero */
-.nw-hero { padding-top: clamp(24px, 5vw, 56px); }
+.nw-hero { padding-top: clamp(8px, 1vw, 16px); }
 .nw-kicker, .nw-label { font: 700 12px var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .nw-hero h1 { margin-top: 14px; font: 800 clamp(3.4rem, 11vw, 8.6rem)/.9 var(--font-display); letter-spacing: -.045em; color: var(--fg); }
 .nw-sub { margin-top: 14px; font: 600 clamp(19px, 2.1vw, 27px)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--fg); max-width: 34ch; }
@@ -21,7 +21,7 @@
 .nw-meta li { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font: 600 13.5px var(--font-sans); color: var(--fg-2);
   background: rgb(255 255 255 / .62); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 0 0 1px rgb(52 82 66 / .08); }
 .nw-dot { width: 8px; height: 8px; border-radius: 50%; background: #8fd400; box-shadow: 0 0 0 4px rgb(174 234 0 / .25); }
-.nw-abstract { margin-top: 28px; padding: clamp(22px, 3vw, 32px); max-width: 920px; }
+.nw-abstract { margin-top: 28px; max-width: 920px; }
 .nw-abstract p { font: 500 clamp(17px, 1.6vw, 20px)/1.6 var(--font-sans); color: var(--fg); }
 .nw-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .nw-toc a { height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; font: 600 13.5px var(--font-sans); color: var(--fg-2); border: 1px solid var(--line-2); transition: background-color .25s, color .25s, border-color .25s; }
@@ -176,6 +176,8 @@ html { scroll-padding-top: 80px; }
 /* ---------- images ---------- */
 .nw-figure { margin: 16px 0 0; padding: clamp(14px, 2vw, 22px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .nw-figure img { display: block; width: 100%; max-width: 760px; height: auto; border-radius: 14px; }
+.nw-figure-sar { padding: 0; }
+.nw-figure-sar img { max-width: 900px; border-radius: 0; }
 #challenge .nw-figure img { max-width: 1100px; background: #fff; }
 .nw-figure-diagram img { max-width: 820px; background: #fff; }
 .nw-figure-diagram a { display: block; width: 100%; max-width: 820px; cursor: zoom-in; }
@@ -247,13 +249,15 @@ html { scroll-padding-top: 80px; }
 .sysd .dash { stroke-dasharray: 5 4; }
 @media (max-width: 700px) { .sysd { min-width: 820px; } .nw-sysd { padding: 8px; } }
 
-/* ---------- hero: title on top; image left, description right ---------- */
-.nw-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; margin-top: 30px; }
-.nw-hero-img { margin: 0; }
-.nw-hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 990; object-fit: cover; border-radius: 24px; box-shadow: 0 0 0 1px rgb(20 24 15 / .08), 0 40px 80px -40px rgb(20 40 60 / .6); }
-.nw-hero-img figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
-.nw-hero-grid .nw-abstract { margin: 0 0 24px; max-width: none; display: flex; flex-direction: column; gap: 12px; }
+/* ---------- hero: title on top; terrain visual left, unboxed description right ---------- */
+.nw-hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 72px); align-items: center; margin-top: 30px; }
+.nw-hero-img { position: relative; display: grid; place-items: center; min-width: 0; margin: 0; isolation: isolate; }
+.nw-hero-img::before { content: ""; position: absolute; z-index: -1; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(226 255 107 / .58), rgb(211 243 255 / .34) 48%, transparent 70%); filter: blur(12px); }
+.nw-hero-img img { display: block; width: min(100%, 590px); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 26px 30px rgb(20 24 15 / .24)); }
+.nw-hero-grid .nw-abstract { margin: 0; max-width: 52ch; padding: 8px 0 8px clamp(20px, 3vw, 44px); display: flex; flex-direction: column; gap: 12px; border-left: 1px solid rgb(52 82 66 / .25); }
 .nw-hero-grid .nw-abstract p:not(.nw-label) { font: 500 clamp(17px, 1.55vw, 21px)/1.65 var(--font-sans); color: var(--fg); }
+.nw-hero-grid .nw-abstract .nw-label { display: flex; align-items: center; gap: 12px; }
+.nw-hero-grid .nw-abstract .nw-label::after { content: ""; width: clamp(34px, 6vw, 72px); height: 1px; background: linear-gradient(90deg, #8fd400, transparent); }
 
 /* flows: pills joined by short lines, no arrowheads */
 .nw-chain { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 22px; }
@@ -265,7 +269,7 @@ html { scroll-padding-top: 80px; }
 .nw-chain-sm i { width: 14px; }
 
 @media (max-width: 700px) {
-  .nw-hero-img img { aspect-ratio: 1400 / 990; object-position: 50% 50%; border-radius: 18px; }
+  .nw-hero-img img { aspect-ratio: 1; }
   .nw-chain { flex-direction: column; gap: 6px; }
   .nw-chain i { width: 2px; height: 12px; }
   .nw-chain-sm { align-items: flex-start; }
@@ -274,12 +278,16 @@ html { scroll-padding-top: 80px; }
 
 /* hero stacks on tablets and phones */
 @media (max-width: 900px) {
-  .nw-hero-grid { grid-template-columns: 1fr; margin-top: 22px; }
-  .nw-hero-grid .nw-abstract { margin-bottom: 0; }
+  .nw-hero-grid { grid-template-columns: 1fr; gap: clamp(24px, 7vw, 40px); margin-top: 22px; }
+  .nw-hero-img img { width: min(100%, 440px); }
+  .nw-hero-grid .nw-abstract { max-width: 60ch; margin-bottom: 0; padding: 20px 0 0; border-top: 1px solid rgb(52 82 66 / .25); border-left: 0; }
 }
 
-/* label inside the description card keeps the small caps style */
-.nw-abstract .nw-label { font: 700 12px var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+/* Keep the full terrain visual within a standard desktop viewport. */
+@media (min-width: 901px) {
+  .nw-hero { min-height: 100svh; box-sizing: border-box; }
+  .nw-hero-img img { width: min(100%, clamp(260px, calc(100svh - 420px), 520px)); }
+}
 
 /* image cards: plain white so the white image backgrounds blend in (no tint change) */
 .nw-figure.glass { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgb(20 24 15 / .07); }

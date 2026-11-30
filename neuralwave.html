@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=90">
-  <link rel="stylesheet" href="assets/css/neuralwave.css?v=90">
+  <link rel="stylesheet" href="assets/css/neuralwave.css?v=91">
 </head>
 <body class="nw-page">
   <a class="sr-only" href="#main">Skip to content</a>
@@ -52,10 +52,9 @@
       </ul>
       <div class="nw-hero-grid">
         <figure class="nw-hero-img">
-          <img src="assets/img/neuralwave/earth-views-900.webp" srcset="assets/img/neuralwave/earth-views-600.webp 600w, assets/img/neuralwave/earth-views-900.webp 900w, assets/img/neuralwave/earth-views-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" width="1400" height="990" alt="The same coastal port seen three ways: at night, in clear daylight, and covered by cloud" fetchpriority="high" decoding="async">
-          <figcaption>One port, three conditions: night, clear daylight and cloud cover.</figcaption>
+          <img src="assets/img/neuralwave/terrain-map.png" width="1254" height="1254" alt="Neon-lit grayscale terrain map" fetchpriority="high" decoding="async">
         </figure>
-        <div class="nw-abstract glass">
+        <div class="nw-abstract">
           <p class="nw-label">About the project</p>
           <p>NeuralWave investigates deep learning approaches to enhance the resolution of Synthetic Aperture Radar (SAR) imagery while preserving its underlying measurement information. The project explores GPU acceleration for efficient processing, with potential applications in disaster management, maritime surveillance, and infrastructure monitoring.</p>
         </div>
@@ -91,8 +90,8 @@
         </div>
       </div>
 
-      <figure class="nw-figure glass">
-        <img src="assets/img/neuralwave/sar-geometry-1200.webp" srcset="assets/img/neuralwave/sar-geometry-700.webp 700w, assets/img/neuralwave/sar-geometry-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 760px" width="1200" height="848" alt="SAR imaging geometry: a satellite on its flight path sends radar pulses along the range direction and measures the backscatter from the ground" loading="lazy" decoding="async">
+      <figure class="nw-figure nw-figure-sar">
+        <img src="assets/img/neuralwave/sar-geometry.png" width="1492" height="1054" alt="SAR imaging geometry: a satellite on its flight path sends radar pulses along the range direction and measures the backscatter from the ground" loading="lazy" decoding="async">
         <figcaption>How SAR observes the ground: the satellite transmits radar pulses and measures the backscatter returned from the surface.</figcaption>
       </figure>
 
@@ -155,8 +154,8 @@
           <div><span class="nw-num">03</span><p><b>Optical assumptions do not apply.</b> SAR speckle is multiplicative, not additive Gaussian noise. A log transform makes it additive, but introduces a bias that must be corrected.</p></div>
         </div>
       </div>
-      <figure class="nw-figure glass">
-        <img src="assets/img/neuralwave/speckle-model-1400.webp" srcset="assets/img/neuralwave/speckle-model-800.webp 800w, assets/img/neuralwave/speckle-model-1400.webp 1400w" sizes="(max-width: 1360px) 100vw, 1100px" width="1400" height="764" alt="The multiplicative SAR speckle model: the underlying backscatter map multiplied by a granular speckle pattern gives the observed SAR image" loading="lazy" decoding="async">
+      <figure class="nw-figure">
+        <img src="assets/img/neuralwave/speckle-transformation-transparent.png" width="2132" height="737" alt="The multiplicative SAR speckle model: the underlying backscatter map multiplied by a granular speckle pattern gives the observed SAR image" loading="lazy" decoding="async">
         <figcaption>The multiplicative speckle model: underlying backscatter (X) &times; granular speckle (F) = observed SAR image (Y).</figcaption>
       </figure>
       <p class="nw-callout">Sharper is not automatically better SAR. The reconstructed image must also keep the characteristics that make it a meaningful SAR measurement.</p>

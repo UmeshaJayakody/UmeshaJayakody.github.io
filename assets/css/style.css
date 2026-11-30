@@ -848,3 +848,26 @@ body::before { opacity: .035; }
 .xp-see-more { display: inline-flex; align-items: center; gap: 12px; height: 46px; margin-top: 18px; padding: 0 24px; border-radius: 999px; font: 700 15px var(--font-sans); color: #14180f;
   background: linear-gradient(180deg, #e2ff6b, #baf014); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 0 0 1px rgb(77 124 15 / .18), 0 12px 24px -14px rgb(101 163 13 / .75); transition: transform .3s var(--ease); }
 .xp-see-more:hover { transform: translateY(-2px); }
+
+/* Game Station: project details beside three portrait app screenshots */
+.project.game-station { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(24px, 3vw, 44px); padding: clamp(20px, 3vw, 36px); }
+.project.game-station .project-body { padding: 0; gap: 14px; min-width: 0; }
+.project.game-station h3 { font-size: clamp(2rem, 3.2vw, 2.75rem); }
+.project.game-station .project-body > p:not(.project-kind) { font-size: 16px; line-height: 1.65; max-width: 58ch; }
+.game-station-highlights { display: grid; gap: 10px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.55; color: var(--fg-2); }
+.game-station-highlights strong { color: var(--fg); font-weight: 700; }
+.project.game-station .project-body > .game-station-note { font-size: 14px; color: var(--muted); }
+.game-station-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(10px, 1.4vw, 18px); min-width: 0; }
+.game-station-gallery figure { margin: 0; min-width: 0; }
+.game-station-shot { display: block; width: 100%; overflow: hidden; border-radius: 16px; border: 1px solid rgb(20 24 15 / .12); box-shadow: 0 20px 40px -26px rgb(33 19 75 / .55); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.game-station-shot img { display: block; width: 100%; height: auto; aspect-ratio: 585 / 1266; object-fit: contain; }
+.game-station-shot:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -24px rgb(33 19 75 / .6); }
+.game-station-dialog .dlg-thumbs button { width: 72px; aspect-ratio: 585 / 1266; opacity: .8; }
+.game-station-dialog .dlg-thumbs button img { object-fit: contain; object-position: center; }
+.game-station-dialog .dlg-thumbs button:hover, .game-station-dialog .dlg-thumbs button[aria-selected="true"] { opacity: 1; }
+@media (max-width: 900px) {
+  .project.game-station { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .game-station-gallery { width: 100%; max-width: 680px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .game-station-shot { transition: none; } }
+@media print { .game-station-gallery { display: none; } }

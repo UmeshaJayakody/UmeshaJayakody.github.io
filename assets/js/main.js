@@ -234,6 +234,7 @@
       var tpl = $('template.details', card);
       if (!tpl) return;
       var frag = tpl.content.cloneNode(true);
+      dlg.classList.toggle('game-station-dialog', card.id === 'project-game-station');
       dTitle.textContent = $('h3', card).textContent;
       dKind.textContent = ($('.project-kind', card) || {}).textContent || '';
       dLinks.innerHTML = '';
@@ -257,7 +258,9 @@
           dThumbs.appendChild(b);
         });
         dThumbs.hidden = imgs.length < 2;
-        selectShot(0, imgs);
+        var initialShot = trigger ? parseInt(trigger.getAttribute('data-shot'), 10) : 0;
+        if (!Number.isFinite(initialShot)) initialShot = 0;
+        selectShot(Math.max(0, Math.min(initialShot, imgs.length - 1)), imgs);
       } else {
         dGallery.hidden = true;
         dStage.removeAttribute('src');
